@@ -60,6 +60,9 @@ jobs:
           curl -sfL http://localhost:8080/ | grep -qi 'quartermaster\|login\|html' || \
             { echo "Smoke test failed"; docker compose logs web; exit 1; }
 
+      - name: Run end-to-end smoke test (login, session, CRUD over HTTP)
+        run: bash tests/e2e-smoke.sh http://localhost:8080
+
       - name: Run integration test suite
         run: |
           output=$(docker compose exec -T web php -f /var/www/html/tests/testAll.php)
